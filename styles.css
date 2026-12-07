@@ -1,0 +1,404 @@
+/* ==========================================================================
+   Christopher Granadillo — Portfolio & Interactive CV Stylesheet
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #060a12;
+  --bg-surface: #0b1220;
+  --bg-elevated: #111a2e;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --accent-cyan: #22d3ee;
+  --accent-emerald: #10b981;
+}
+
+/* Base & Scrollbar */
+html {
+  background-color: var(--bg-canvas);
+  color-scheme: dark;
+  scroll-padding-top: 5rem;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+  border: 2px solid var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Subtle Engineering Grid & Ambient Glow */
+.bg-grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+.ambient-glow {
+  position: fixed;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 9999px;
+  filter: blur(120px);
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-glow-cyan {
+  top: -10rem;
+  left: -8rem;
+  background: var(--accent-cyan);
+}
+
+.ambient-glow-emerald {
+  top: 12rem;
+  right: -10rem;
+  background: var(--accent-emerald);
+}
+
+/* Print-only helper (hidden on screen) */
+.print-only {
+  display: none;
+}
+
+/* Recruiter Snapshot Pills */
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.375rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  line-height: 1.25;
+  color: #67e8f9;
+  background-color: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.25);
+}
+
+.tag-pill-emerald {
+  color: #6ee7b7;
+  background-color: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+/* Skill Cards & Badges */
+.skill-card {
+  min-width: 0;
+  background-color: rgba(11, 18, 32, 0.9);
+  border: 1px solid rgba(30, 41, 59, 0.95);
+  border-radius: 1rem;
+  padding: 1.35rem;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.skill-card:hover {
+  border-color: rgba(34, 211, 238, 0.35);
+  box-shadow: 0 12px 30px -12px rgba(6, 182, 212, 0.14);
+}
+
+.skill-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.5rem;
+}
+
+.skill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 0.55rem;
+  background-color: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(51, 65, 85, 0.7);
+  flex-shrink: 0;
+}
+
+.skill-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.5rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #e2e8f0;
+  background-color: #0f172a;
+  border: 1px solid #1e293b;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.skill-badge:hover {
+  border-color: rgba(34, 211, 238, 0.45);
+  color: #67e8f9;
+}
+
+.skill-badge-cyan {
+  color: #a5f3fc;
+  border-color: rgba(34, 211, 238, 0.28);
+  background-color: rgba(8, 51, 68, 0.35);
+}
+
+.skill-badge-emerald {
+  color: #a7f3d0;
+  border-color: rgba(16, 185, 129, 0.28);
+  background-color: rgba(6, 78, 59, 0.35);
+}
+
+/* GitHub Language Filter Pills */
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 9999px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #94a3b8;
+  background-color: rgba(11, 18, 32, 0.85);
+  border: 1px solid #1e293b;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-pill:hover {
+  color: #e2e8f0;
+  border-color: rgba(34, 211, 238, 0.4);
+}
+
+.filter-pill.is-active {
+  color: #060a12;
+  background: linear-gradient(90deg, #22d3ee, #10b981);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+/* GitHub Repository Card */
+.repo-card {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.35rem;
+  border-radius: 1rem;
+  background-color: rgba(11, 18, 32, 0.92);
+  border: 1px solid #1e293b;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.repo-card-title {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.repo-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(34, 211, 238, 0.45);
+  box-shadow: 0 14px 32px -14px rgba(34, 211, 238, 0.16);
+}
+
+/* Loading Skeleton */
+.repo-skeleton {
+  height: 11.5rem;
+  border-radius: 1rem;
+  border: 1px solid #1e293b;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 23, 42, 0.7) 25%,
+    rgba(30, 41, 59, 0.55) 50%,
+    rgba(15, 23, 42, 0.7) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s infinite linear;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Active navigation highlight */
+.nav-link.is-active {
+  color: #22d3ee;
+}
+
+/* ==========================================================================
+   PRINT STYLESHEET — Clean ATS-Friendly CV Export (PDF)
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    color-scheme: light !important;
+    font-size: 10.5pt !important;
+    line-height: 1.42 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  section {
+    padding-top: 10pt !important;
+    padding-bottom: 10pt !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  /* Print Header */
+  .print-header {
+    border-bottom: 2px solid #0f172a !important;
+    padding-bottom: 8pt !important;
+    margin-bottom: 6pt !important;
+    padding-top: 0 !important;
+  }
+
+  .print-header-main {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    gap: 16pt !important;
+  }
+
+  .print-name {
+    font-size: 20pt !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+    margin: 0 0 2pt 0 !important;
+  }
+
+  .print-title {
+    font-size: 10.5pt !important;
+    font-weight: 600 !important;
+    color: #0e7490 !important;
+    margin: 0 !important;
+  }
+
+  .print-meta {
+    text-align: right !important;
+    font-size: 8.5pt !important;
+    color: #334155 !important;
+  }
+
+  .print-meta p {
+    margin: 1pt 0 !important;
+  }
+
+  /* Typography overrides for high-contrast ink */
+  h2,
+  h3,
+  strong {
+    color: #0f172a !important;
+  }
+
+  h2 {
+    font-size: 13pt !important;
+    margin-bottom: 4pt !important;
+  }
+
+  p,
+  li,
+  span,
+  dd,
+  dt {
+    color: #1e293b !important;
+  }
+
+  a {
+    color: #0e7490 !important;
+    text-decoration: none !important;
+  }
+
+  code {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    padding: 0 3pt !important;
+    border-radius: 2pt !important;
+  }
+
+  /* Card & Grid adjustments */
+  article,
+  .skill-card,
+  .repo-card {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    padding: 8pt 10pt !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .skill-icon {
+    display: none !important;
+  }
+
+  .skill-badge,
+  .skill-badge-cyan,
+  .skill-badge-emerald,
+  .tag-pill,
+  .tag-pill-emerald {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    border: 1px solid #94a3b8 !important;
+    padding: 1.5pt 5pt !important;
+    font-size: 8pt !important;
+  }
+
+  #stack .grid,
+  #credenciales .grid {
+    gap: 8pt !important;
+  }
+
+  #repos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8pt !important;
+  }
+
+  .repo-card {
+    gap: 4pt !important;
+  }
+}

@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christopher Granadillo | Ciberseguridad &amp; Ingeniería en Computación</title>
+  <meta
+    name="description"
+    content="Portafolio profesional y CV interactivo de Christopher Granadillo (Cyberclyzzer). Enfocado principalmente en Ciberseguridad (Red Team, Blue Team, OSINT, Cloud Security) e Ingeniero en Computación (UJAP) con base en Redes y Desarrollo de Software."
+  />
+  <meta name="author" content="Christopher Granadillo" />
+  <meta property="og:title" content="Christopher Granadillo | Cybersecurity &amp; Computer Engineering" />
+  <meta
+    property="og:description"
+    content="Especialista en Ciberseguridad (Red Team, Blue Team, OSINT, Cloud Security) e Ingeniero en Computación (UJAP). Redes, Arquitectura de Sistemas y Desarrollo de Software."
+  />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Inline SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a12'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2322d3ee' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%2310b981'%3ECG%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            canvas: '#060a12',
+            surface: '#0b1220',
+            elevated: '#111a2e',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Styles & Print Stylesheet -->
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body id="top" class="bg-canvas text-slate-200 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+  <!-- Subtle Background Grid & Ambient Glow (screen only) -->
+  <div class="bg-grid-overlay no-print" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-cyan no-print" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-emerald no-print" aria-hidden="true"></div>
+
+  <!-- Skip to Content Link for Accessibility -->
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-cyan-500 focus:text-slate-950 focus:font-semibold"
+    data-i18n="a11y.skip"
+  >
+    Saltar al contenido principal
+  </a>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-canvas/85 backdrop-blur-md no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-900 border border-cyan-500/40 font-mono text-sm font-bold text-cyan-400 group-hover:border-emerald-400/60 group-hover:text-emerald-300 transition-colors">
+          CG
+        </span>
+        <div class="flex flex-col leading-tight">
+          <span class="text-sm font-semibold text-slate-100 tracking-tight">Christopher Granadillo</span>
+          <span class="text-[11px] font-mono text-emerald-400">@Cyberclyzzer</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400">
+        <a href="#perfil" class="nav-link hover:text-cyan-300 transition-colors" data-i18n="nav.profile">Perfil</a>
+        <a href="#stack" class="nav-link hover:text-cyan-300 transition-colors" data-i18n="nav.stack">Stack Técnico</a>
+        <a href="#credenciales" class="nav-link hover:text-cyan-300 transition-colors" data-i18n="nav.credentials">Certificaciones</a>
+        <a href="#proyectos" class="nav-link hover:text-cyan-300 transition-colors" data-i18n="nav.projects">Repositorios</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2.5">
+        <!-- Language Toggle -->
+        <button
+          type="button"
+          id="lang-toggle"
+          aria-label="Cambiar idioma / Switch language"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-700/80 bg-slate-900/80 text-xs font-mono text-slate-300 hover:border-cyan-500/50 hover:text-cyan-300 transition-colors"
+        >
+          <span id="lang-label">ES</span>
+          <span class="text-slate-600">/</span>
+          <span id="lang-alt" class="text-slate-500">EN</span>
+        </button>
+
+        <!-- Print / Export PDF Button -->
+        <button
+          type="button"
+          id="print-cv-btn"
+          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-semibold text-xs sm:text-sm shadow-lg shadow-cyan-500/10 hover:from-cyan-400 hover:to-emerald-400 transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span data-i18n="nav.exportPdf">Exportar CV (PDF)</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Abrir menú"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:text-cyan-300"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <nav id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-surface/95 px-4 py-3 space-y-1.5" aria-label="Menú móvil">
+      <a href="#perfil" class="mobile-nav-link block px-3 py-2 rounded-md text-sm text-slate-300 hover:bg-slate-800/70 hover:text-cyan-300" data-i18n="nav.profile">Perfil</a>
+      <a href="#stack" class="mobile-nav-link block px-3 py-2 rounded-md text-sm text-slate-300 hover:bg-slate-800/70 hover:text-cyan-300" data-i18n="nav.stack">Stack Técnico</a>
+      <a href="#credenciales" class="mobile-nav-link block px-3 py-2 rounded-md text-sm text-slate-300 hover:bg-slate-800/70 hover:text-cyan-300" data-i18n="nav.credentials">Certificaciones</a>
+      <a href="#proyectos" class="mobile-nav-link block px-3 py-2 rounded-md text-sm text-slate-300 hover:bg-slate-800/70 hover:text-cyan-300" data-i18n="nav.projects">Repositorios</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <!-- PRINT-ONLY CV HEADER -->
+    <section class="print-only print-header" aria-label="Encabezado de CV">
+      <div class="print-header-main">
+        <div>
+          <h1 class="print-name">Christopher Granadillo</h1>
+          <p class="print-title" data-i18n="hero.role">Ciberseguridad (Red/Blue Team · OSINT · Cloud) · Ingeniero en Computación</p>
+        </div>
+        <div class="print-meta">
+          <p><strong>GitHub:</strong> github.com/Cyberclyzzer</p>
+          <p><strong>Credly:</strong> credly.com/users/christopher-granadillo/badges/credly</p>
+          <p><strong data-i18n="meta.locationLabel">Ubicación:</strong> Valencia / Naguanagua, Carabobo, Venezuela</p>
+          <p><strong data-i18n="meta.languagesLabel">Idiomas:</strong> <span data-i18n="meta.languagesValue">Español (Nativo) · Inglés (Competencia técnica y profesional)</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HERO & EXECUTIVE PROFILE -->
+    <section id="perfil" class="pt-10 sm:pt-14 pb-12 border-b border-slate-800/70">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-8 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono no-print">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span data-i18n="hero.badge">Ciberseguridad · Ingeniero en Computación (UJAP)</span>
+          </div>
+
+          <div class="space-y-3 no-print">
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
+              Christopher <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">Granadillo</span>
+            </h1>
+            <p class="text-lg sm:text-xl font-medium text-slate-300" data-i18n="hero.subtitle">
+              Ciberseguridad Ofensiva &amp; Defensiva (Red Team · Blue Team · OSINT · Cloud) · Redes &amp; Ingeniería de Software
+            </p>
+          </div>
+
+          <p class="text-slate-300/90 text-base leading-relaxed max-w-3xl" data-i18n="hero.summary">
+            Profesional enfocado principalmente en <strong class="text-emerald-300 font-semibold">Ciberseguridad</strong> (<strong class="text-cyan-300 font-medium">Red Team</strong>, <strong class="text-emerald-300 font-medium">Blue Team</strong>, <strong class="text-cyan-300 font-medium">OSINT</strong> y <strong class="text-emerald-300 font-medium">Cloud Security</strong>) e Ingeniero en Computación egresado de la <strong class="text-slate-100 font-semibold">Universidad José Antonio Páez (UJAP)</strong>. Combino práctica activa en análisis de vulnerabilidades, redes y competencias CTF con desarrollo de software (Backend, Frontend &amp; Mobile) para automatizar herramientas y construir sistemas seguros.
+          </p>
+
+          <!-- Primary CTA Links -->
+          <div class="flex flex-wrap items-center gap-3 pt-1 no-print">
+            <a
+              href="https://github.com/Cyberclyzzer"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 text-sm font-medium hover:border-cyan-400/60 hover:text-cyan-300 transition-colors"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+              </svg>
+              <span>GitHub · Cyberclyzzer</span>
+            </a>
+
+            <a
+              href="https://www.credly.com/users/christopher-granadillo/badges/credly"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 text-sm font-medium hover:border-emerald-400/60 hover:text-emerald-300 transition-colors"
+            >
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+              </svg>
+              <span data-i18n="hero.credlyBtn">Certificaciones Credly (Cisco &amp; AWS)</span>
+            </a>
+
+            <a
+              href="#proyectos"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-sm font-medium hover:bg-cyan-500/20 transition-colors"
+            >
+              <span data-i18n="hero.projectsBtn">Explorar Repositorios</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Candidate Snapshot Card (Recruiter Quick-Scan) -->
+        <aside class="lg:col-span-4 rounded-2xl border border-slate-800 bg-surface/90 p-5 sm:p-6 shadow-xl no-print" aria-label="Resumen rápido del candidato">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+            <span class="font-mono text-xs uppercase tracking-wider text-cyan-400" data-i18n="snapshot.header">Ficha Técnica</span>
+            <span class="font-mono text-xs text-slate-500">CV · 2026</span>
+          </div>
+
+          <dl class="space-y-3.5 text-sm">
+            <div>
+              <dt class="text-xs font-mono text-slate-400 uppercase" data-i18n="snapshot.degreeLabel">Formación Académica</dt>
+              <dd class="text-slate-100 font-medium mt-0.5" data-i18n="snapshot.degreeValue">Ingeniería en Computación · UJAP</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-mono text-slate-400 uppercase" data-i18n="meta.locationLabel">Ubicación</dt>
+              <dd class="text-slate-200 mt-0.5">Valencia / Naguanagua, Carabobo, Venezuela</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-mono text-slate-400 uppercase" data-i18n="meta.languagesLabel">Idiomas</dt>
+              <dd class="text-slate-200 mt-0.5" data-i18n="meta.languagesValue">Español (Nativo) · Inglés (Competencia técnica y profesional)</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-mono text-slate-400 uppercase" data-i18n="snapshot.focusLabel">Áreas de Enfoque</dt>
+              <dd class="mt-1.5 flex flex-wrap gap-1.5">
+                <span class="tag-pill tag-pill-emerald">Red / Blue Team</span>
+                <span class="tag-pill tag-pill-emerald">OSINT &amp; Cloud Sec</span>
+                <span class="tag-pill tag-pill-emerald">Redes &amp; Hardening</span>
+                <span class="tag-pill">Backend &amp; APIs</span>
+                <span class="tag-pill">Frontend &amp; Mobile</span>
+              </dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TECHNICAL STACK & CS FOUNDATIONS -->
+    <section id="stack" class="py-12 border-b border-slate-800/70">
+      <div class="mb-8">
+        <p class="font-mono text-xs uppercase tracking-widest text-cyan-400 mb-1" data-i18n="stack.kicker">Capacidades Técnicas</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="stack.title">Stack Técnico &amp; Fundamentos de Ingeniería</h2>
+        <p class="text-slate-400 text-sm mt-1.5 max-w-2xl" data-i18n="stack.subtitle">
+          Organización estructurada de tecnologías, arquitectura y disciplinas aplicadas en desarrollo de software y seguridad informática.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Cybersecurity & Cloud (Primary Focus) -->
+        <article class="skill-card md:col-span-2 border-emerald-500/35">
+          <div class="skill-card-header">
+            <span class="skill-icon text-emerald-400" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </span>
+            <h3 class="text-base font-semibold text-white" data-i18n="stack.catSecurity">Ciberseguridad, Cloud &amp; Laboratorios Prácticos</h3>
+          </div>
+          <p class="text-xs text-slate-400 mb-3" data-i18n="stack.catSecurityDesc">
+            Enfoque principal en seguridad ofensiva y defensiva, inteligencia de fuentes abiertas (OSINT), seguridad en la nube y práctica continua en laboratorios reales.
+          </p>
+          <ul class="flex flex-wrap gap-2" aria-label="Ciberseguridad y Cloud">
+            <li class="skill-badge skill-badge-emerald">Red Team</li>
+            <li class="skill-badge skill-badge-emerald">Blue Team</li>
+            <li class="skill-badge skill-badge-emerald">OSINT</li>
+            <li class="skill-badge skill-badge-cyan" data-i18n="stack.secCloud">Seguridad en la Nube (AWS)</li>
+            <li class="skill-badge">Hack The Box</li>
+            <li class="skill-badge">TryHackMe</li>
+            <li class="skill-badge">OverTheWire (Bandit / thebandit0 · Natas)</li>
+            <li class="skill-badge skill-badge-cyan" data-i18n="stack.secCredly">Certificaciones Cisco &amp; AWS (Credly)</li>
+          </ul>
+        </article>
+
+        <!-- CS & Networking Foundations -->
+        <article class="skill-card">
+          <div class="skill-card-header">
+            <span class="skill-icon text-cyan-400" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+              </svg>
+            </span>
+            <h3 class="text-base font-semibold text-white" data-i18n="stack.catCS">Redes &amp; Fundamentos de Ingeniería</h3>
+          </div>
+          <p class="text-xs text-slate-400 mb-3" data-i18n="stack.catCSDesc">
+            Base de ciencias de la computación, redes y arquitectura para sistemas seguros y escalables.
+          </p>
+          <ul class="flex flex-wrap gap-2" aria-label="Fundamentos de ciencias de la computación">
+            <li class="skill-badge skill-badge-cyan" data-i18n="stack.csNetworking">Redes de Computadoras</li>
+            <li class="skill-badge" data-i18n="stack.csDataStructures">Estructuras de Datos</li>
+            <li class="skill-badge" data-i18n="stack.csDesignPatterns">Patrones de Diseño</li>
+            <li class="skill-badge" data-i18n="stack.csArchitecture">Arquitectura de Sistemas</li>
+          </ul>
+        </article>
+
+        <!-- Programming Languages -->
+        <article class="skill-card">
+          <div class="skill-card-header">
+            <span class="skill-icon text-cyan-400" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </span>
+            <h3 class="text-base font-semibold text-white" data-i18n="stack.catLanguages">Lenguajes de Programación</h3>
+          </div>
+          <p class="text-xs text-slate-400 mb-3" data-i18n="stack.catLanguagesDesc">
+            Scripting de seguridad, automatización, herramientas de sistemas y desarrollo de aplicaciones.
+          </p>
+          <ul class="flex flex-wrap gap-2" aria-label="Lenguajes de programación">
+            <li class="skill-badge gap-2">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#3776AB" d="M11.9 2C7.8 2 8.1 3.8 8.1 3.8v1.9h3.9v.6H6.5S4 6 4 9.7s2.2 3.6 2.2 3.6h1.3v-1.7s-.1-2.2 2.2-2.2h3.8s2.1 0 2.1-2.1V4.1S16 2 11.9 2zm-2 1.2a.7.7 0 110 1.4.7.7 0 010-1.4z"/>
+                <path fill="#FFD43B" d="M12.1 22c4.1 0 3.8-1.8 3.8-1.8v-1.9H12v-.6h5.5s2.5.3 2.5-3.4-2.2-3.6-2.2-3.6h-1.3v1.7s.1 2.2-2.2 2.2h-3.8s-2.1 0-2.1 2.1v3.2S8 22 12.1 22zm2-1.2a.7.7 0 110-1.4.7.7 0 010 1.4z"/>
+              </svg>
+              <span>Python</span>
+            </li>
+            <li class="skill-badge gap-2">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="20" height="20" x="2" y="2" rx="3" fill="#F7DF1E"/>
+                <path fill="#000" d="M13.3 17.5c.4.7.9 1.2 1.8 1.2.8 0 1.3-.4 1.3-.9 0-.6-.5-.9-1.4-1.3l-.5-.2c-1.4-.6-2.3-1.3-2.3-2.9 0-1.4 1.1-2.5 2.8-2.5 1.2 0 2.1.4 2.7 1.6l-1.5.9c-.3-.6-.7-.8-1.2-.8-.6 0-.9.4-.9.8 0 .6.4.8 1.2 1.2l.5.2c1.6.7 2.5 1.4 2.5 3 0 1.7-1.4 2.7-3.2 2.7-1.8 0-2.9-.8-3.5-2l1.7-.9zm-6.1.2c.3.5.6.9 1.2.9.6 0 1-.2 1-1.2V11h1.9v6.5c0 2-1.2 2.9-2.8 2.9-1.5 0-2.4-.8-2.9-1.8l1.6-.9z"/>
+              </svg>
+              <span>JavaScript</span>
+            </li>
+            <li class="skill-badge gap-2">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="20" height="20" x="2" y="2" rx="3" fill="#3178C6"/>
+                <path fill="#FFF" d="M13.5 13h-2.3v7H9.4v-7H7.1v-1.6h6.4V13zm1.1 5.1c.5.4 1.2.7 2 .7.8 0 1.3-.3 1.3-.8 0-.5-.4-.8-1.4-1.2-1.5-.6-2.3-1.3-2.3-2.6 0-1.5 1.2-2.5 3-2.5.9 0 1.7.2 2.3.6l-.6 1.5c-.5-.3-1.1-.5-1.7-.5-.7 0-1.1.3-1.1.7 0 .5.4.7 1.5 1.1 1.5.6 2.2 1.4 2.2 2.7 0 1.5-1.2 2.6-3.3 2.6-1 0-2-.3-2.6-.8l.7-1.5z"/>
+              </svg>
+              <span>TypeScript</span>
+            </li>
+            <li class="skill-badge gap-2">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="20" height="20" x="2" y="2" rx="3" fill="#00ADD8"/>
+                <path fill="#FFF" d="M10.4 12.6H7.8v-1.4h4.3c0 2.7-1.6 4.4-4 4.4-2.3 0-4.1-1.7-4.1-4.1s1.8-4.1 4.1-4.1c1.4 0 2.6.6 3.3 1.6l-1.3 1c-.4-.6-1.1-1-2-1-1.3 0-2.3 1-2.3 2.5s1 2.5 2.3 2.5c1.1 0 1.9-.6 2.3-1.4zm6.4 3c-2.2 0-3.8-1.7-3.8-4.1s1.6-4.1 3.8-4.1 3.8 1.7 3.8 4.1-1.6 4.1-3.8 4.1zm0-6.6c-1.2 0-2 1-2 2.5s.8 2.5 2 2.5 2-1 2-2.5-.8-2.5-2-2.5z"/>
+              </svg>
+              <span>Go</span>
+            </li>
+            <li class="skill-badge gap-2">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#5382A1" d="M8.8 16.5s-.9.5.6.7c1.8.2 2.8.2 4.8-.2 0 0 .5.3 1.3.6-4.5 1.9-10.2-.1-6.7-1.1zm-.5-2.1s-1 .7.5.9c2 .2 3.5.2 6.2-.3 0 0 .4.4 1 .6-5.5 1.6-11.6.1-7.7-1.2z"/>
+                <path fill="#F89820" d="M13.2 10.6c1.1 1.3-.3 2.5-.3 2.5s2.8-1.5 1.5-3.3c-1.2-1.7-2.1-2.5 2.9-5.4 0 0-7.9 2-4.1 6.2z"/>
+                <path fill="#5382A1" d="M18.6 18.4s.7.6-.8 1c-2.8.9-11.8 1.1-14.3 0-.9-.4.8-.9 1.3-1 .5-.1.9-.1.9-.1-1-.7-6.6 1.4-2.8 2 10.2 1.7 18.6-.7 15.7-1.9zm-9.1-6.2s-4.2 1-1.5 1.4c1.1.1 3.4.1 5.5-.1 1.7-.1 3.4-.5 3.4-.5s-.6.3-1 .5c-4.2 1.1-12.3.6-10-.5 2-1 3.6-.8 3.6-.8zm7.4 3.5c4.3-2.2 2.3-4.3.9-4-.3.1-.5.1-.5.1s.1-.2.4-.3c2.8-1 5 2.9-.9 4.5 0 0 .1-.1.1-.3z"/>
+                <path fill="#F89820" d="M13.9 2s2.4 2.4-2.3 6.1c-3.7 3-.8 4.7 0 6.6-2.1-1.9-3.7-3.6-2.6-5.2 1.5-2.3 5.7-3.4 4.9-7.5z"/>
+              </svg>
+              <span>Java</span>
+            </li>
+            <li class="skill-badge gap-2">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" fill="#1E293B" stroke="#DEA584" stroke-width="1.8"/>
+                <path fill="#DEA584" d="M12 1.8l1.1 1.7h2l.3 2 1.8.8-.5 1.9 1.3 1.5-1.3 1.5.5 1.9-1.8.8-.3 2h-2L12 22.2l-1.1-1.7h-2l-.3-2-1.8-.8.5-1.9L6 14.3l1.3-1.5-.5-1.9 1.8-.8.3-2h2L12 1.8zm0 4.4a5.8 5.8 0 100 11.6 5.8 5.8 0 000-11.6z"/>
+                <path fill="#F8FAFC" d="M9.3 9h3.4c1.3 0 2.1.7 2.1 1.8 0 .9-.5 1.5-1.4 1.7l1.5 2.5h-1.8l-1.3-2.2h-.9V15H9.3V9zm1.6 1.3v1.3h1.6c.5 0 .8-.2.8-.6s-.3-.7-.8-.7h-1.6z"/>
+              </svg>
+              <span>Rust</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Frameworks & Web/Mobile Dev -->
+        <article class="skill-card">
+          <div class="skill-card-header">
+            <span class="skill-icon text-emerald-400" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+              </svg>
+            </span>
+            <h3 class="text-base font-semibold text-white" data-i18n="stack.catFrameworks">Frameworks &amp; Desarrollo (Web / Mobile)</h3>
+          </div>
+          <p class="text-xs text-slate-400 mb-3" data-i18n="stack.catFrameworksDesc">
+            Interfaces reactivas, aplicaciones móviles multiplataforma y APIs REST seguras.
+          </p>
+          <ul class="flex flex-wrap gap-2" aria-label="Frameworks y desarrollo web y mobile">
+            <li class="skill-badge">React</li>
+            <li class="skill-badge">React Native</li>
+            <li class="skill-badge">Django</li>
+            <li class="skill-badge">Flask</li>
+            <li class="skill-badge">FastAPI</li>
+          </ul>
+        </article>
+
+        <!-- Databases -->
+        <article class="skill-card">
+          <div class="skill-card-header">
+            <span class="skill-icon text-cyan-400" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+              </svg>
+            </span>
+            <h3 class="text-base font-semibold text-white" data-i18n="stack.catDatabases">Bases de Datos</h3>
+          </div>
+          <p class="text-xs text-slate-400 mb-3" data-i18n="stack.catDatabasesDesc">
+            Modelado relacional, consultas seguras y almacenamiento orientado a documentos.
+          </p>
+          <ul class="flex flex-wrap gap-2" aria-label="Bases de datos">
+            <li class="skill-badge">SQL</li>
+            <li class="skill-badge">PostgreSQL</li>
+            <li class="skill-badge">MySQL</li>
+            <li class="skill-badge">MongoDB</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- CREDENTIALS, ACHIEVEMENTS & HANDS-ON PLATFORMS -->
+    <section id="credenciales" class="py-12 border-b border-slate-800/70">
+      <div class="mb-8">
+        <p class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-1" data-i18n="credentials.kicker">Validación, Logros &amp; Entrenamiento</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="credentials.title">Certificaciones, Logros &amp; Laboratorios</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Credly Badges Card -->
+        <article class="rounded-2xl border border-slate-800 bg-surface/90 p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/30 font-mono text-xs text-cyan-300">
+                Credly Verified
+              </span>
+              <span class="font-mono text-xs text-slate-400">Cisco · AWS</span>
+            </div>
+            <h3 class="text-lg font-bold text-white" data-i18n="credentials.credlyTitle">Insignias y Certificaciones en Cisco y AWS</h3>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="credentials.credlyDesc">
+              Insignias digitales verificables en redes, ciberseguridad y fundamentos de seguridad en la nube con Cisco y AWS.
+            </p>
+          </div>
+          <div>
+            <a
+              href="https://www.credly.com/users/christopher-granadillo/badges/credly"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-400 hover:text-emerald-300 transition-colors"
+            >
+              <span data-i18n="credentials.credlyLink">Verificar en Credly</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+            <p class="print-only text-xs text-slate-600 mt-1">https://www.credly.com/users/christopher-granadillo/badges/credly</p>
+          </div>
+        </article>
+
+        <!-- University CTF Achievement Card (Compact inside Certifications) -->
+        <article class="rounded-2xl border border-emerald-500/35 bg-gradient-to-br from-surface to-emerald-950/20 p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-400/40 font-mono text-xs font-semibold text-emerald-300" data-i18n="achievement.placeBadge">
+                3er Lugar · CTF
+              </span>
+              <span class="font-mono text-xs text-cyan-300" data-i18n="achievement.semesterBadge">7mo vs. 10mo Sem.</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">University CTF Crystalbox (UJAP)</h3>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="achievement.description">
+              <strong class="text-emerald-300 font-semibold">3er Lugar</strong> en competencia de ciberseguridad cursando <strong class="text-cyan-300 font-semibold">7mo semestre</strong> frente a equipos de <strong class="text-slate-100 font-semibold">10mo semestre</strong>.
+            </p>
+          </div>
+          <div class="no-print">
+            <button
+              type="button"
+              id="open-cert-modal"
+              class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-400 hover:text-cyan-300 transition-colors cursor-pointer"
+              aria-label="Ver certificado oficial University CTF Crystalbox"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span data-i18n="achievement.zoom">Ver certificado</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Practice Platforms Card -->
+        <article class="rounded-2xl border border-slate-800 bg-surface/90 p-5 sm:p-6 flex flex-col justify-between gap-4 md:col-span-2 lg:col-span-1">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 font-mono text-xs text-emerald-300" data-i18n="credentials.labsTag">
+                Práctica Continua
+              </span>
+              <span class="font-mono text-xs text-slate-400">CTF · Labs</span>
+            </div>
+            <h3 class="text-lg font-bold text-white" data-i18n="credentials.labsTitle">Plataformas de Ciberseguridad &amp; Wargames</h3>
+            <ul class="space-y-2 text-sm text-slate-300 pt-0.5">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0"></span>
+                <span><strong class="text-white">Hack The Box (HTB)</strong> — <span class="text-slate-400" data-i18n="credentials.htbDesc">Pentesting y explotación</span></span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2 shrink-0"></span>
+                <span><strong class="text-white">TryHackMe</strong> — <span class="text-slate-400" data-i18n="credentials.thmDesc">Red Team, Blue Team y SOC</span></span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0"></span>
+                <span><strong class="text-white">OverTheWire</strong> — <span class="text-slate-400">Bandit (<code class="font-mono text-xs text-cyan-300">thebandit0</code>), Natas <span data-i18n="credentials.otwDesc">(Linux y Web)</span></span></span>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DYNAMIC GITHUB PROJECTS SECTION -->
+    <section id="proyectos" class="pt-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-cyan-400 mb-1" data-i18n="projects.kicker">Código Fuente en Vivo</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="projects.title">Repositorios de GitHub</h2>
+          <p class="text-slate-400 text-sm mt-1" data-i18n="projects.subtitle">
+            Sincronizado dinámicamente desde la API pública de GitHub (<code class="font-mono text-cyan-300">Cyberclyzzer</code>).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 no-print">
+          <!-- Search Filter -->
+          <label for="repo-search" class="sr-only" data-i18n="projects.searchPlaceholder">Buscar repositorio</label>
+          <div class="relative">
+            <svg class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input
+              id="repo-search"
+              type="search"
+              placeholder="Buscar repositorio..."
+              data-i18n-placeholder="projects.searchPlaceholder"
+              class="pl-9 pr-3 py-1.5 rounded-lg border border-slate-700/80 bg-surface text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-400 w-48 sm:w-56"
+            />
+          </div>
+
+          <!-- Sort Selector -->
+          <label for="repo-sort" class="sr-only" data-i18n="projects.sortLabel">Ordenar repositorios</label>
+          <select
+            id="repo-sort"
+            class="px-3 py-1.5 rounded-lg border border-slate-700/80 bg-surface text-sm text-slate-200 focus:outline-none focus:border-cyan-400 cursor-pointer"
+          >
+            <option value="updated" data-i18n="projects.sortUpdated">Más recientes</option>
+            <option value="stars" data-i18n="projects.sortStars">Más estrellas</option>
+            <option value="name" data-i18n="projects.sortName">Nombre (A-Z)</option>
+          </select>
+
+          <!-- Forks Toggle -->
+          <label class="inline-flex items-center gap-2 text-xs font-mono text-slate-400 cursor-pointer select-none px-2.5 py-1.5 rounded-lg border border-slate-800 bg-surface/60 hover:border-slate-700">
+            <input id="toggle-forks" type="checkbox" class="accent-cyan-400 rounded cursor-pointer" />
+            <span data-i18n="projects.includeForks">Incluir forks</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Language Filter Pills (populated dynamically from GitHub API) -->
+      <div
+        id="language-filters"
+        class="flex flex-wrap items-center gap-2 mb-6 no-print"
+        role="group"
+        aria-label="Filtrar repositorios por lenguaje"
+      ></div>
+
+      <!-- Status / Count Bar -->
+      <div id="repos-status" class="flex items-center justify-between text-xs font-mono text-slate-400 mb-4">
+        <span id="repos-count" data-i18n="projects.loading">Consultando repositorios en api.github.com...</span>
+        <a
+          href="https://github.com/Cyberclyzzer?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-cyan-400 hover:text-emerald-300 transition-colors no-print"
+        >
+          github.com/Cyberclyzzer ↗
+        </a>
+      </div>
+
+      <!-- Repositories Grid -->
+      <div id="repos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" aria-live="polite">
+        <!-- Skeleton Placeholders replaced by app.js -->
+        <div class="repo-skeleton no-print"></div>
+        <div class="repo-skeleton no-print"></div>
+        <div class="repo-skeleton no-print"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-slate-800/80 bg-surface/50 py-8 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-mono text-cyan-400 font-semibold">Christopher Granadillo</span>
+        <span>·</span>
+        <span data-i18n="footer.location">Valencia / Naguanagua, Carabobo, Venezuela</span>
+      </div>
+      <div class="flex items-center gap-5 font-mono">
+        <a href="https://github.com/Cyberclyzzer" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition-colors">
+          GitHub
+        </a>
+        <a href="https://www.credly.com/users/christopher-granadillo/badges/credly" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-300 transition-colors">
+          Credly
+        </a>
+        <a href="#top" class="hover:text-white transition-colors" data-i18n="footer.backToTop">
+          Arriba ↑
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CERTIFICATE LIGHTBOX MODAL -->
+  <div
+    id="cert-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 no-print"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cert-modal-title"
+  >
+    <div class="relative max-w-4xl w-full rounded-2xl border border-slate-700 bg-surface p-3 sm:p-4 shadow-2xl">
+      <div class="flex items-center justify-between gap-4 pb-3 px-1">
+        <h3 id="cert-modal-title" class="font-mono text-xs sm:text-sm text-slate-200">
+          University CTF Crystalbox (UJAP) — Christopher Granadillo
+        </h3>
+        <button
+          type="button"
+          id="close-cert-modal"
+          aria-label="Cerrar vista ampliada"
+          class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-700 text-slate-300 hover:text-white hover:border-cyan-400 transition-colors cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="overflow-hidden rounded-xl border border-slate-800 bg-white">
+        <img
+          src="./assets/ctf-crystalbox-certificate.png"
+          alt="Certificado de reconocimiento University CTF Crystalbox otorgado a Christopher Granadillo"
+          class="w-full h-auto max-h-[80vh] object-contain mx-auto"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script src="./app.js" defer></script>
+</body>
+</html>
