@@ -158,7 +158,7 @@ const I18N = {
     'projects.networkError':
       'No se pudo conectar con la API pública de GitHub en este momento. Verifica tu conexión o visita el perfil directamente.',
     'projects.retryBtn': 'Reintentar conexión',
-    'footer.location': 'Valencia / Naguanagua, Carabobo, Venezuela',
+    'footer.location': 'Carabobo, Venezuela',
     'footer.backToTop': 'Arriba ↑',
   },
   en: {
@@ -251,7 +251,7 @@ const I18N = {
     'projects.networkError':
       'Unable to reach the GitHub public API right now. Check your connection or visit the profile directly.',
     'projects.retryBtn': 'Retry',
-    'footer.location': 'Valencia / Naguanagua, Carabobo, Venezuela',
+    'footer.location': 'Carabobo, Venezuela',
     'footer.backToTop': 'Top ↑',
   },
 };
